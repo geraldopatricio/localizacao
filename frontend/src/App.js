@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup } from 'react-map-gl';
-import { io } from 'socket.io-client';
+import 'mapbox-gl/dist/mapbox-gl.css';
 import { MapPin, Users, Phone, Instagram, Navigation, Wifi, WifiOff } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
