@@ -52,9 +52,11 @@ class ConnectionManager:
             await connection.send_text(message)
 
     async def broadcast_location_update(self, user_data: dict):
+        # Prepare user data for JSON serialization
+        serializable_data = prepare_for_mongo(user_data)
         message = json.dumps({
             "type": "location_update",
-            "data": user_data
+            "data": serializable_data
         })
         await self.broadcast(message)
 
