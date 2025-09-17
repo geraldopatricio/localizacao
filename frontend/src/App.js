@@ -29,7 +29,7 @@ function App() {
     instagram_username: ''
   });
   
-  const [viewport, setViewport] = useState({
+  const [viewState, setViewState] = useState({
     latitude: -23.5505,
     longitude: -46.6333,
     zoom: 10
