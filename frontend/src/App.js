@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Map, { Marker, Popup } from 'react-map-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import { MapPin, Users, Phone, Instagram, Navigation, Wifi, WifiOff } from 'lucide-react';
+import { MapPin, Users, Phone, Instagram, Navigation, Wifi, WifiOff, MessageCircle, Check, X } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card';
