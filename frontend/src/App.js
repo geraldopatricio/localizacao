@@ -376,8 +376,8 @@ function App() {
       <div className="flex-1 relative">
         <Map
           ref={mapRef}
-          {...viewport}
-          onMove={evt => setViewport(evt.viewState)}
+          {...viewState}
+          onMove={evt => setViewState(evt.viewState)}
           mapboxAccessToken={MAPBOX_TOKEN}
           style={{width: '100%', height: '100%'}}
           mapStyle="mapbox://styles/mapbox/streets-v11"
