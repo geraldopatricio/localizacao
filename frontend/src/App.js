@@ -352,6 +352,30 @@ function App() {
                 </Badge>
               </div>
               
+              {/* Selection Controls */}
+              {users.filter(u => u.is_online).length > 0 && (
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={selectAllUsers}
+                    className="flex-1 text-xs"
+                  >
+                    <Check className="w-3 h-3 mr-1" />
+                    Marcar Todos
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={deselectAllUsers}
+                    className="flex-1 text-xs"
+                  >
+                    <X className="w-3 h-3 mr-1" />
+                    Desmarcar
+                  </Button>
+                </div>
+              )}
+              
               <Separator />
               
               <div className="space-y-2">
@@ -359,37 +383,70 @@ function App() {
                   <Card 
                     key={user.id} 
                     className={`cursor-pointer transition-all duration-200 hover:shadow-md border ${
-                      selectedUser?.id === user.id ? 'border-emerald-500 bg-emerald-50' : 'border-gray-200 hover:border-gray-300'
+                      selectedUsers.has(user.id) 
+                        ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200' 
+                        : selectedUser?.id === user.id 
+                        ? 'border-blue-500 bg-blue-50' 
+                        : 'border-gray-200 hover:border-gray-300'
                     }`}
-                    onClick={() => focusOnUser(user)}
                   >
                     <CardContent className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                          <span className="text-white font-medium text-sm">
-                            {user.instagram_username.charAt(0).toUpperCase()}
-                          </span>
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-gray-900 truncate">
-                            @{user.instagram_username}
-                          </p>
-                          <p className="text-sm text-gray-500 truncate">
-                            {user.whatsapp}
-                          </p>
-                          {user.last_updated && (
-                            <p className="text-xs text-gray-400">
-                              Atualizado: {new Date(user.last_updated).toLocaleTimeString()}
-                            </p>
+                        {/* Selection Checkbox */}
+                        <div 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleUserSelection(user.id);
+                          }}
+                          className={`w-5 h-5 border-2 rounded flex items-center justify-center cursor-pointer transition-all ${
+                            selectedUsers.has(user.id)
+                              ? 'bg-emerald-500 border-emerald-500'
+                              : 'border-gray-300 hover:border-emerald-400'
+                          }`}
+                        >
+                          {selectedUsers.has(user.id) && (
+                            <Check className="w-3 h-3 text-white" />
                           )}
                         </div>
-                        {user.latitude && user.longitude && (
-                          <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
-                        )}
+                        
+                        <div 
+                          className="flex items-center gap-3 flex-1 min-w-0"
+                          onClick={() => focusOnUser(user)}
+                        >
+                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                            <span className="text-white font-medium text-sm">
+                              {user.instagram_username.charAt(0).toUpperCase()}
+                            </span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-gray-900 truncate">
+                              @{user.instagram_username}
+                            </p>
+                            <p className="text-sm text-gray-500 truncate">
+                              {user.whatsapp}
+                            </p>
+                            {user.last_updated && (
+                              <p className="text-xs text-gray-400">
+                                Atualizado: {new Date(user.last_updated).toLocaleTimeString()}
+                              </p>
+                            )}
+                          </div>
+                          {user.latitude && user.longitude && (
+                            <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                          )}
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
+                
+                {selectedUsers.size > 0 && (
+                  <div className="mt-4 p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                    <p className="text-sm text-emerald-700 font-medium">
+                      {selectedUsers.size} usuário(s) selecionado(s)
+                    </p>
+                  </div>
+                )}
                 
                 {users.filter(u => u.is_online).length === 0 && (
                   <div className="text-center py-8 text-gray-500">
