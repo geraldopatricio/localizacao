@@ -504,23 +504,33 @@ function App() {
               closeOnClick={false}
               offsetTop={-10}
             >
-              <div className="p-3 min-w-[200px]">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-medium text-xs">
+              <div className="p-4 min-w-[250px]">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                    <span className="text-white font-medium text-sm">
                       {selectedUser.instagram_username.charAt(0).toUpperCase()}
                     </span>
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <p className="font-semibold text-gray-900">@{selectedUser.instagram_username}</p>
                     <p className="text-sm text-gray-600">{selectedUser.whatsapp}</p>
                   </div>
                 </div>
+                
                 {selectedUser.last_updated && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 mb-3">
                     Última atualização: {new Date(selectedUser.last_updated).toLocaleString()}
                   </p>
                 )}
+                
+                {/* WhatsApp Button */}
+                <Button
+                  onClick={() => openWhatsApp(selectedUser.whatsapp)}
+                  className="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-lg transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Abrir WhatsApp
+                </Button>
               </div>
             </Popup>
           )}
