@@ -195,6 +195,36 @@ function App() {
     }
   };
 
+  // Open WhatsApp
+  const openWhatsApp = (whatsapp) => {
+    // Remove special characters and spaces from phone number
+    const cleanPhone = whatsapp.replace(/\D/g, '');
+    const whatsappUrl = `https://wa.me/${cleanPhone}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+  // Toggle user selection
+  const toggleUserSelection = (userId) => {
+    const newSelected = new Set(selectedUsers);
+    if (newSelected.has(userId)) {
+      newSelected.delete(userId);
+    } else {
+      newSelected.add(userId);
+    }
+    setSelectedUsers(newSelected);
+  };
+
+  // Select all users
+  const selectAllUsers = () => {
+    const onlineUserIds = users.filter(u => u.is_online).map(u => u.id);
+    setSelectedUsers(new Set(onlineUserIds));
+  };
+
+  // Deselect all users
+  const deselectAllUsers = () => {
+    setSelectedUsers(new Set());
+  };
+
   useEffect(() => {
     if (isRegistered) {
       fetchUsers();
