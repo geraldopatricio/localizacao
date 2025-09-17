@@ -183,8 +183,8 @@ function App() {
   // Focus on user location
   const focusOnUser = (user) => {
     if (user.latitude && user.longitude) {
-      setViewport({
-        ...viewport,
+      setViewState({
+        ...viewState,
         latitude: user.latitude,
         longitude: user.longitude,
         zoom: 15
