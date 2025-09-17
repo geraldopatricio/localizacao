@@ -92,6 +92,10 @@ def prepare_for_mongo(data):
     return data
 
 def parse_from_mongo(item):
+    # Remove MongoDB's _id field to avoid ObjectId serialization issues
+    if '_id' in item:
+        del item['_id']
+    
     if isinstance(item.get('last_updated'), str):
         try:
             item['last_updated'] = datetime.fromisoformat(item['last_updated'])
